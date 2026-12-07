@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f4ef" />
+  <meta name="description" content="Bloom — a concept prototype for personalized female health monitoring, education and FemTech discovery." />
+  <title>Bloom — Your health, in context</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Bloom home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" role="img"><path d="M20 20C10 19 8 11 13 8c5-3 8 4 7 12Z"/><path d="M20 20c-1-10 6-15 10-10 4 5-2 10-10 10Z"/><path d="M20 20c10-2 15 4 11 9-4 4-10-1-11-9Z"/><path d="M20 20c2 9-4 15-9 11-4-4 1-10 9-11Z"/><path d="M20 20c-9 2-15-4-11-9 4-4 10 1 11 9Z"/><path d="M20 22v13m0-5c-3-4-6-3-7-2m7-2c3-4 6-3 7-2"/></svg>
+        </span>
+        <span class="brand-name">bloom<span>.</span></span>
+      </a>
+      <div class="workspace-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-view="cycle"><span class="nav-icon">▦</span><span>My cycle</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">◷</span><span>Monthly report</span></button>
+        <button class="nav-item" data-view="learn"><span class="nav-icon">▤</span><span>Learn</span></button>
+        <button class="nav-item" data-view="femtech"><span class="nav-icon">✧</span><span>Explore FemTech</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-dot"></span><div><strong>Private demo space</strong><small>Data stays in this browser</small></div></div>
+        <div class="profile"><div class="avatar">SM</div><div class="profile-copy"><strong>Sofia M.</strong><small>Demo user · 2810</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-name">bloom<span>.</span></span></div>
+        <div class="breadcrumbs"><span>My space</span><span class="crumb-sep">/</span><strong id="crumb-current">Overview</strong></div>
+        <div class="topbar-right"><span class="demo-pill"><span></span> DEMO MODE</span><button class="icon-button" id="reset-demo" title="Reset demo data" aria-label="Reset demo data">↻</button></div>
+      </header>
+
+      <section class="view active-view" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">TUESDAY, JANUARY 19, 2027</div><h1>Your health, <em>in context.</em></h1><p class="subheading">A little check-in today can help you understand your patterns over time.</p></div>
+          <button class="primary-button" data-open="daily-modal"><span>＋</span> Daily check-in</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel calendar-panel">
+            <div class="panel-heading"><div><div class="eyebrow">YOUR CYCLE</div><h2>January 2027</h2></div><div class="month-controls"><button id="prev-month" aria-label="Previous month">‹</button><button id="next-month" aria-label="Next month">›</button></div></div>
+            <div class="calendar-legend"><span><i class="legend-dot period-dot"></i> Period</span><span><i class="legend-dot visit-dot"></i> Medical visit</span><span><i class="legend-dot selected-dot"></i> Selected day</span></div>
+            <div class="calendar-grid" id="calendar-grid" aria-label="Cycle calendar"></div>
+            <div class="calendar-note"><span class="note-symbol">✳</span><span><strong>Cycle tracking is personal.</strong> Your calendar becomes more useful as you add check-ins over time.</span></div>
+          </section>
+
+          <section class="panel selected-day-panel">
+            <div class="panel-heading"><div><div class="eyebrow">SELECTED DAY</div><h2 id="selected-date-title">Monday, January 19</h2></div><span class="day-badge" id="cycle-day-label">Day 19</span></div>
+            <div class="day-status" id="selected-day-status"><span class="status-marker"></span><span>No check-in recorded for this day yet.</span></div>
+            <button class="outline-button full-button" data-open="daily-modal">How are you feeling today? <span>→</span></button>
+            <div class="mini-divider"></div>
+            <div class="quick-link-row"><div class="quick-icon pink-icon">＋</div><div><strong>Log your medical results</strong><small>Keep a note of what you discussed with your clinician.</small></div><button class="text-arrow" data-open="results-modal" aria-label="Log medical results">→</button></div>
+          </section>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR WELLBEING</div><h2>Small check-ins, useful context.</h2></div><button class="subtle-link" data-view-link="reports">View monthly report <span>→</span></button></div>
+        <div class="feature-grid">
+          <section class="panel feature-card"><div class="feature-top"><span class="feature-icon lavender">◷</span><span class="feature-label">DAILY TRACKING</span></div><h3>How are you feeling?</h3><p>Record symptoms, pain intensity, flow and anything else you notice.</p><button class="card-link" data-open="daily-modal">Complete check-in <span>→</span></button></section>
+          <section class="panel feature-card"><div class="feature-top"><span class="feature-icon peach">⌁</span><span class="feature-label">HEALTH HISTORY</span></div><h3>Your medical results</h3><p>Add a diagnosis or follow-up outcome to keep your timeline together.</p><button class="card-link" data-open="results-modal">Add a result <span>→</span></button></section>
+          <section class="panel feature-card"><div class="feature-top"><span class="feature-icon sage">▤</span><span class="feature-label">UNDERSTAND YOURSELF</span></div><h3>Learn at your pace</h3><p>Explore accessible information about menstrual and intimate health.</p><button class="card-link" data-view-link="learn">Explore resources <span>→</span></button></section>
+          <section class="panel feature-card"><div class="feature-top"><span class="feature-icon rose">✧</span><span class="feature-label">FEMTECH DISCOVERY</span></div><h3>Explore products & innovations</h3><p>Discover brands, products and new ideas in women's health, including local initiatives.</p><button class="card-link" data-view-link="femtech">Explore FemTech <span>→</span></button></section>
+        </div>
+
+        <section class="sponsor-banner"><div class="sponsor-copy"><span class="eyebrow">FEMTECH & INNOVATION HUB</span><h3>Discover the people building women's health solutions.</h3><p>Explore products, services and innovations from Uruguay and beyond.</p><button class="card-link" data-view-link="femtech">Discover the hub <span>→</span></button></div><div class="sponsor-art" aria-hidden="true"><span class="art-circle circle-one"></span><span class="art-circle circle-two"></span><span class="art-leaf">✳</span></div><span class="sponsored-label">Listings are not endorsements</span></section>
+        <footer class="disclaimer">Bloom is a concept prototype. It does not provide medical diagnoses, predictions or emergency care. Always seek guidance from a qualified health professional.</footer>
+      </section>
+
+      <section class="view" id="view-cycle">
+        <div class="page-heading"><div><div class="eyebrow">YOUR PERSONAL TIMELINE</div><h1>My <em>cycle.</em></h1><p class="subheading">Track your period and the symptoms you notice throughout the month.</p></div><button class="primary-button" data-open="daily-modal">＋ Daily check-in</button></div>
+        <div class="panel calendar-panel cycle-page-calendar"><div class="panel-heading"><div><div class="eyebrow">CYCLE CALENDAR</div><h2 id="cycle-page-month">January 2027</h2></div><div class="month-controls"><button id="prev-month-cycle" aria-label="Previous month">‹</button><button id="next-month-cycle" aria-label="Next month">›</button></div></div><div class="calendar-legend"><span><i class="legend-dot period-dot"></i> Period</span><span><i class="legend-dot visit-dot"></i> Medical visit</span><span><i class="legend-dot selected-dot"></i> Selected day</span></div><div class="calendar-grid" id="calendar-grid-cycle"></div></div>
+        <div class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR RECORDS</div><h2>Recent check-ins</h2></div><span class="count-chip" id="checkin-count">0 entries</span></div><div id="checkin-list" class="record-list"></div></div>
+        <footer class="disclaimer">This calendar is a personal log and should not be used as contraception or as a diagnostic tool.</footer>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div><div class="eyebrow">YOUR MONTHLY OVERVIEW</div><h1>Patterns, not <em>diagnoses.</em></h1><p class="subheading">A summary of the information you chose to record this month.</p></div><span class="month-chip">January 2027</span></div>
+        <div class="report-notice"><span class="notice-icon">i</span><div><strong>Preliminary findings only.</strong><p>This report organizes self-reported information. It does not estimate disease probabilities or replace a medical evaluation.</p></div></div>
+        <div class="report-grid"><section class="panel metric-card"><div class="eyebrow">CHECK-INS RECORDED</div><div class="metric-value" id="metric-checkins">4</div><p>Days with a symptom diary entry</p></section><section class="panel metric-card"><div class="eyebrow">AVERAGE PAIN SCORE</div><div class="metric-value" id="metric-pain">3.5<span>/10</span></div><p>Based on your recorded check-ins</p></section><section class="panel metric-card"><div class="eyebrow">MEDICAL FOLLOW-UPS</div><div class="metric-value" id="metric-results">1</div><p>Results or outcomes you have logged</p></section></div>
+        <section class="panel insights-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR SYMPTOM DIARY</div><h2>What you have recorded</h2></div><span class="count-chip">Illustrative demo</span></div><div id="symptom-insights" class="insight-list"></div></section>
+        <div class="report-bottom"><section class="panel report-guidance"><span class="feature-icon lavender">✳</span><h3>Preparing for a medical appointment</h3><p>Your diary can help you explain when symptoms started, how often they happen and how they affect your everyday life.</p><button class="card-link" data-open="results-modal">Add a medical follow-up <span>→</span></button></section><section class="panel report-guidance"><span class="feature-icon sage">▤</span><h3>Need more information?</h3><p>Explore the educational library for introductory resources on menstrual and intimate health.</p><button class="card-link" data-view-link="learn">Explore resources <span>→</span></button></section></div>
+        <footer class="disclaimer">No automated risk score or diagnosis is generated in this prototype. Any future clinical feature would require appropriate evidence, validation and professional oversight.</footer>
+      </section>
+
+      <section class="view" id="view-femtech">
+        <div class="page-heading femtech-heading"><div><div class="eyebrow">FEMTECH & INNOVATION HUB</div><h1>Discover <em>what's out there.</em></h1><p class="subheading">Explore products, services, companies and emerging ideas across women's health.</p></div><button class="primary-button" data-open="suggest-modal"><span>＋</span> Suggest a listing</button></div>
+        <section class="femtech-hero panel"><div class="femtech-hero-copy"><span class="eyebrow">FROM LOCAL BRANDS TO GLOBAL IDEAS</span><h2>Women's health is an ecosystem.</h2><p>Find products and innovations for menstrual care, intimate wellbeing, fertility, pregnancy, pelvic health and digital health. Start with Uruguayan initiatives and explore broader market categories.</p><button class="outline-button" id="show-local-listings">Explore Uruguayan listings <span>→</span></button></div><div class="femtech-orbit" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit-center">b.</span><span class="orbit-label orbit-label-a">CARE</span><span class="orbit-label orbit-label-b">INNOVATION</span></div></section>
+        <div class="femtech-disclosure"><span class="disclosure-mark">i</span><p><strong>Discovery, not endorsement.</strong> Listings are included as examples based on publicly available information. Bloom has no confirmed commercial partnerships with the brands shown. Product claims, availability, regulatory status and suitability should always be checked with the company and qualified professionals.</p></div>
+        <div class="femtech-toolbar"><div class="femtech-filters" role="group" aria-label="Filter listings">
+          <button class="filter-chip active" data-femtech-filter="all">All</button>
+          <button class="filter-chip" data-femtech-filter="menstrual">Menstrual care</button>
+          <button class="filter-chip" data-femtech-filter="intimate">Intimate care</button>
+          <button class="filter-chip" data-femtech-filter="digital">Digital health</button>
+          <button class="filter-chip" data-femtech-filter="fertility">Fertility & pregnancy</button>
+          <button class="filter-chip" data-femtech-filter="pelvic">Pelvic health</button>
+        </div><label class="femtech-search"><span>⌕</span><input id="femtech-search" type="search" placeholder="Search products, brands or topics..." aria-label="Search FemTech listings" /></label></div>
+        <div class="femtech-results-head"><div><div class="eyebrow">DISCOVER</div><h2>Products & initiatives</h2></div><span class="count-chip" id="femtech-count">6 listings</span></div>
+        <div class="femtech-grid" id="femtech-grid" aria-live="polite"></div>
+        <section class="local-innovation-cta panel"><div><div class="eyebrow">ARE YOU BUILDING IN WOMEN'S HEALTH?</div><h2>Put your innovation on the map.</h2><p>Bloom aims to connect users with local companies, startups, researchers and organizations working on women's health solutions.</p></div><button class="primary-button" data-open="suggest-modal">Suggest a brand or innovation <span>→</span></button></section>
+        <footer class="disclaimer">Listings are illustrative discovery content compiled from public sources. They are not paid placements, clinical recommendations or confirmed Bloom partnerships. Demo favorites and suggestions are stored only in this browser.</footer>
+      </section>
+
+      <section class="view" id="view-learn">
+        <div class="page-heading"><div><div class="eyebrow">EDUCATIONAL LIBRARY</div><h1>Knowledge is <em>care.</em></h1><p class="subheading">Explore topics and prepare questions for your next healthcare appointment.</p></div></div>
+        <div class="learn-grid" id="learn-grid">
+          <article class="panel learn-card"><span class="learn-number">01</span><span class="learn-category">PREGNANCY</span><h3>Let's prepare for a pregnancy</h3><p>Questions and topics to discuss with a healthcare professional when planning a pregnancy.</p><button class="card-link" data-article="pregnancy">Read resource <span>→</span></button></article>
+          <article class="panel learn-card"><span class="learn-number">02</span><span class="learn-category">CONTRACEPTION</span><h3>How can I prevent a pregnancy?</h3><p>An introduction to contraception options and where to find individualized guidance.</p><button class="card-link" data-article="contraception">Read resource <span>→</span></button></article>
+          <article class="panel learn-card"><span class="learn-number">03</span><span class="learn-category">GYNECOLOGICAL HEALTH</span><h3>What is endometriosis?</h3><p>Understand the condition, common symptoms and why persistent pain deserves attention.</p><button class="card-link" data-article="endometriosis">Read resource <span>→</span></button></article>
+          <article class="panel learn-card"><span class="learn-number">04</span><span class="learn-category">INTIMATE CARE</span><h3>How do I care for my vulva?</h3><p>Learn the difference between vulvar and vaginal health and prepare questions about discomfort.</p><button class="card-link" data-article="vulva">Read resource <span>→</span></button></article>
+        </div>
+        <div class="editorial-note"><span>✳</span><p><strong>Content in development.</strong> Educational materials shown here are placeholders for the prototype and must be reviewed by qualified healthcare professionals before publication.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="daily-modal" role="dialog" aria-modal="true" aria-labelledby="daily-modal-title" hidden>
+    <div class="modal-card"><div class="modal-header"><div><div class="eyebrow">DAILY TRACKING</div><h2 id="daily-modal-title">How are you feeling today?</h2></div><button class="close-button" data-close aria-label="Close">×</button></div><p class="modal-intro">Your answers help build a personal symptom diary. You can skip anything you do not want to answer.</p><form id="daily-form"><label class="field-label" for="entry-date">Date</label><input id="entry-date" type="date" required /><div class="field-block"><div class="field-label">Pain intensity <span id="pain-value">0 / 10</span></div><input id="pain-range" type="range" min="0" max="10" value="0" /><div class="range-labels"><span>No pain</span><span>Severe pain</span></div></div><label class="field-label" for="flow-level">Menstrual flow</label><select id="flow-level"><option value="Not applicable">Not applicable</option><option value="Spotting">Spotting</option><option value="Light">Light</option><option value="Medium">Medium</option><option value="Heavy">Heavy</option></select><div class="field-block"><div class="field-label">Symptoms noticed</div><div class="checkbox-grid"><label><input type="checkbox" name="symptoms" value="Cramps" /> Cramps</label><label><input type="checkbox" name="symptoms" value="Bloating" /> Bloating</label><label><input type="checkbox" name="symptoms" value="Headache" /> Headache</label><label><input type="checkbox" name="symptoms" value="Fatigue" /> Fatigue</label><label><input type="checkbox" name="symptoms" value="Vaginal discomfort" /> Vaginal discomfort</label><label><input type="checkbox" name="symptoms" value="Urinary discomfort" /> Urinary discomfort</label><label><input type="checkbox" name="symptoms" value="Mood changes" /> Mood changes</label><label><input type="checkbox" name="symptoms" value="Other" /> Other</label></div></div><label class="field-label" for="entry-notes">Anything else? <span class="optional">Optional</span></label><textarea id="entry-notes" rows="3" placeholder="Add a note about how you feel..."></textarea><div class="modal-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save check-in</button></div></form></div>
+  </div>
+
+  <div class="modal-backdrop" id="results-modal" role="dialog" aria-modal="true" aria-labelledby="results-modal-title" hidden>
+    <div class="modal-card"><div class="modal-header"><div><div class="eyebrow">HEALTH HISTORY</div><h2 id="results-modal-title">Log your medical results</h2></div><button class="close-button" data-close aria-label="Close">×</button></div><p class="modal-intro">Save information from a healthcare appointment. Only add details you are comfortable recording.</p><form id="results-form"><label class="field-label" for="result-date">Appointment date</label><input id="result-date" type="date" required /><label class="field-label" for="result-topic">Topic or reason for visit</label><select id="result-topic"><option>General gynecology</option><option>Menstrual symptoms</option><option>Urinary symptoms</option><option>Vaginal symptoms</option><option>Pregnancy-related</option><option>Other</option></select><label class="field-label" for="result-outcome">Outcome recorded</label><select id="result-outcome"><option>Follow-up recommended</option><option>Diagnosis discussed</option><option>No diagnosis reported</option><option>Tests requested</option><option>Other outcome</option></select><label class="field-label" for="result-notes">Notes <span class="optional">Optional</span></label><textarea id="result-notes" rows="3" placeholder="Add a short note or next step..."></textarea><div class="modal-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save result</button></div></form></div>
+  </div>
+
+  <div class="modal-backdrop" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="article-title" hidden><div class="modal-card article-modal-card"><div class="modal-header"><div><div class="eyebrow">EDUCATIONAL RESOURCE · DRAFT</div><h2 id="article-title">Resource title</h2></div><button class="close-button" data-close aria-label="Close">×</button></div><div id="article-body" class="article-body"></div><div class="editorial-note compact-note"><span>i</span><p>This is placeholder content for the prototype. It requires clinical review and reliable references before publication.</p></div><div class="modal-actions"><button class="primary-button" data-close>Close resource</button></div></div></div>
+
+
+  <div class="modal-backdrop" id="listing-modal" role="dialog" aria-modal="true" aria-labelledby="listing-modal-title" hidden>
+    <div class="modal-card article-modal-card"><div class="modal-header"><div><div class="eyebrow" id="listing-modal-category">FEMTECH LISTING</div><h2 id="listing-modal-title">Listing title</h2></div><button class="close-button" data-close aria-label="Close">×</button></div><div id="listing-modal-body" class="article-body"></div><div class="listing-modal-actions" id="listing-modal-actions"></div><div class="modal-actions"><button class="outline-button" data-close>Close</button></div></div>
+  </div>
+
+  <div class="modal-backdrop" id="suggest-modal" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title" hidden>
+    <div class="modal-card"><div class="modal-header"><div><div class="eyebrow">COMMUNITY SUBMISSION · DEMO</div><h2 id="suggest-modal-title">Suggest a brand or innovation</h2></div><button class="close-button" data-close aria-label="Close">×</button></div><p class="modal-intro">Know a company, product, service or research initiative in women's health? Add it to this local demo list for review.</p><form id="suggest-form"><label class="field-label" for="suggest-name">Brand / project name</label><input id="suggest-name" type="text" required maxlength="80" placeholder="Name of the company or innovation" /><label class="field-label" for="suggest-country">Country</label><input id="suggest-country" type="text" required maxlength="60" placeholder="e.g. Uruguay" /><label class="field-label" for="suggest-category">Category</label><select id="suggest-category"><option>Menstrual care</option><option>Intimate care</option><option>Digital health</option><option>Fertility & pregnancy</option><option>Pelvic health</option><option>Other women's health innovation</option></select><label class="field-label" for="suggest-url">Website or public profile <span class="optional">Optional</span></label><input id="suggest-url" type="url" placeholder="https://" /><label class="field-label" for="suggest-notes">What does it offer? <span class="optional">Optional</span></label><textarea id="suggest-notes" rows="3" maxlength="400" placeholder="Briefly describe the product, service or innovation..."></textarea><div class="editorial-note compact-note"><span>i</span><p>This prototype does not send submissions to Bloom. The suggestion will only be saved in this browser.</p></div><div class="modal-actions"><button type="button" class="outline-button" data-close>Cancel</button><button type="submit" class="primary-button">Save suggestion</button></div></form></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
