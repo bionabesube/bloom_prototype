@@ -31,5 +31,3 @@ The current version does not include:
 
 Demo information is stored locally in the browser. No real patient data should be entered.
 
-## Disclaimer
-Bloom is a development project. It is intended as a preventive and educational support concept, not as a substitute for professional medical advice, diagnosis, or treatment.
